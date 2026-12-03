@@ -1,5 +1,7 @@
 import { AlertCircle, RefreshCw } from 'lucide-react';
 import { AnalyticsHeader } from '../components/AnalyticsHeader';
+import { KpiCardsRow } from '../components/KpiCardsRow';
+import { RevenueTrendChart } from '../components/RevenueTrendChart';
 import { useAnalyticsData } from '../hooks/useAnalyticsData';
 
 export function AnalyticsPage() {
@@ -47,20 +49,38 @@ export function AnalyticsPage() {
         )}
 
         {isLoading && !data ? (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {Array.from({ length: 4 }).map((_, idx) => (
-              <div
-                key={idx}
-                className="h-28 animate-pulse rounded-2xl border border-slate-200/80 bg-white p-5"
-              />
-            ))}
+          <div className="space-y-5">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {Array.from({ length: 4 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="h-28 animate-pulse rounded-2xl border border-slate-200/80 bg-white p-5"
+                />
+              ))}
+            </div>
+            <div className="h-80 animate-pulse rounded-2xl border border-slate-200/80 bg-white p-5" />
           </div>
         ) : null}
 
         {data && (
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-4 text-xs text-slate-600">
-            Loaded analytics for {data.period.from} — {data.period.to} (Revenue: €
-            {data.kpis.revenue.value.toLocaleString()}, Bookings: {data.kpis.bookings.value})
+          <div
+            className={`space-y-5 transition-opacity duration-150 ${
+              isLoading ? 'opacity-60' : 'opacity-100'
+            }`}
+          >
+            <KpiCardsRow kpis={data.kpis} />
+
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+              <div className="lg:col-span-8">
+                <RevenueTrendChart
+                  dailyTrend={data.dailyTrend}
+                  period={data.period}
+                />
+              </div>
+              <div className="lg:col-span-4">
+                {/* Слот для BookingStatusesCard (Итерация 4) */}
+              </div>
+            </div>
           </div>
         )}
       </div>
