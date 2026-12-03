@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ResourceType {
+  STAFF
+  ROOM
+}
+
+enum AppointmentStatus {
+  COMPLETED
+  CONFIRMED
+  PENDING
+  IN_PROGRESS
+  CANCELLED
+}
+
+model Resource {
+  id                  String        @id @default(uuid())
+  name                String
+  role                String
+  type                ResourceType  @default(STAFF)
+  avatarInitials      String
+  avatarBgColor       String?
+  weeklyCapacityHours Float         @default(40)
+  isActive            Boolean       @default(true)
+  appointments        Appointment[]
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  @@map("resources")
+}
+
+model Appointment {
+  id           String            @id @default(uuid())
+  resourceId   String
+  resource     Resource          @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  date         String            // Формат "YYYY-MM-DD"
+  startTime    String            // Формат "HH:mm"
+  endTime      String            // Формат "HH:mm"
+  serviceName  String
+  clientName   String
+  price        Float             @default(0)
+  colorVariant String            @default("slate") // 'slate' | 'rose' | 'sky'
+  status       AppointmentStatus @default(CONFIRMED)
+  notes        String?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  @@index([date])
+  @@index([resourceId, date])
+  @@index([status])
+  @@map("appointments")
+}
