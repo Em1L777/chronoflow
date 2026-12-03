@@ -16,6 +16,8 @@ export function errorHandler(
   res: Response,
   _next: NextFunction
 ): void {
+  void _next;
+
   if (err instanceof ApiError) {
     res.status(err.statusCode).json({
       success: false,
