@@ -1,6 +1,8 @@
 import { AlertCircle, RefreshCw } from 'lucide-react';
 import { AnalyticsHeader } from '../components/AnalyticsHeader';
+import { BookingStatusesCard } from '../components/BookingStatusesCard';
 import { KpiCardsRow } from '../components/KpiCardsRow';
+import { ResourceUtilizationCard } from '../components/ResourceUtilizationCard';
 import { RevenueTrendChart } from '../components/RevenueTrendChart';
 import { useAnalyticsData } from '../hooks/useAnalyticsData';
 
@@ -58,7 +60,10 @@ export function AnalyticsPage() {
                 />
               ))}
             </div>
-            <div className="h-80 animate-pulse rounded-2xl border border-slate-200/80 bg-white p-5" />
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+              <div className="h-80 animate-pulse rounded-2xl border border-slate-200/80 bg-white p-5 lg:col-span-8" />
+              <div className="h-80 animate-pulse rounded-2xl border border-slate-200/80 bg-white p-5 lg:col-span-4" />
+            </div>
           </div>
         ) : null}
 
@@ -78,7 +83,18 @@ export function AnalyticsPage() {
                 />
               </div>
               <div className="lg:col-span-4">
-                {/* Слот для BookingStatusesCard (Итерация 4) */}
+                <BookingStatusesCard statusBreakdown={data.statusBreakdown} />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <ResourceUtilizationCard
+                  resourceUtilization={data.resourceUtilization}
+                />
+              </div>
+              <div className="lg:col-span-6">
+                {/* Слот для DemandHeatmapCard (Итерация 5) */}
               </div>
             </div>
           </div>
